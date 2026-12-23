@@ -1,4 +1,3 @@
-"""Demonstrasi lint CI; import sengaja tidak digunakan pada commit ini."""
+"""Demonstrasi lint CI setelah unused import dihapus."""
 
-import os
-
+DEMO_SATURASI = True
