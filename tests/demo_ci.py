@@ -1,3 +1,4 @@
-"""Demonstrasi lint CI setelah unused import dihapus."""
+"""Demonstrasi resolusi konflik pada salinan cabang inverse dan saturasi."""
 
 DEMO_SATURASI = True
+DEMO_INVERSE = True
