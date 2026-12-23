@@ -3,6 +3,24 @@
 import math
 
 
+def saturate(v_left: float, v_right: float, v_max: float) -> tuple[float, float]:
+    """Batasi kecepatan roda (m/s) tanpa mengubah rasio dan arah belok.
+
+    Kedua roda diskalakan secara proporsional jika salah satu melebihi v_max.
+    v_max harus berhingga dan tidak negatif; nilai nol menghentikan kedua roda.
+    """
+    if not math.isfinite(v_max) or v_max < 0:
+        raise ValueError("v_max harus berhingga dan tidak negatif")
+    if not (math.isfinite(v_left) and math.isfinite(v_right)):
+        raise ValueError("Kecepatan roda harus berhingga")
+
+    peak = max(abs(v_left), abs(v_right))
+    if peak <= v_max:
+        return v_left, v_right
+
+    return (v_left / peak) * v_max, (v_right / peak) * v_max
+
+
 def forward(v_left: float, v_right: float, wheel_base: float) -> tuple[float,
 float]:
     """Kecepatan roda kiri/kanan (m/s) -> kecepatan linier v (m/s) dan sudut w
