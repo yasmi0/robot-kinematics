@@ -21,14 +21,11 @@ def saturate(v_left: float, v_right: float, v_max: float) -> tuple[float, float]
     return (v_left / peak) * v_max, (v_right / peak) * v_max
 
 
-def forward(v_left: float, v_right: float, wheel_base: float) -> tuple[float,
-float]:
-    """Kecepatan roda kiri/kanan (m/s) -> kecepatan linier v (m/s) dan sudut w
-(rad/s)."""
+def forward(v_left: float, v_right: float, wheel_base: float) -> tuple[float, float]:
+    """Hitung kecepatan linear dan angular robot berdasarkan kecepatan kedua roda."""
     v = (v_right + v_left) / 2.0
     w = (v_right - v_left) / wheel_base
     return v, w
-
 def integrate_pose(x: float, y: float, theta: float, v: float, w: float, dt:
 float):
     """Perbarui pose (x, y, theta) dengan integrasi Euler selama dt detik."""
